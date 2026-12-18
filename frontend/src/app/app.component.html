@@ -1,0 +1,15 @@
+<div class="layout">
+ <aside class="sidebar" [class.open]="menuOpen">
+  <div class="brand"><div class="brand-icon">🌿</div><div><strong>سنابل الخير</strong><small>للمبيدات والمستلزمات الزراعية</small></div></div>
+  <div class="side-label">القائمة الرئيسية</div>
+  <a routerLink="/dashboard" routerLinkActive="active" (click)="menuOpen=false"><span>▦</span> لوحة التحكم</a>
+  <a routerLink="/products" routerLinkActive="active" (click)="menuOpen=false"><span>♧</span> المنتجات والمخزون</a>
+  <a routerLink="/customers" routerLinkActive="active" (click)="menuOpen=false"><span>♙</span> العملاء والمزارعين</a>
+  <a routerLink="/sales" routerLinkActive="active" (click)="menuOpen=false"><span>▤</span> المبيعات والفواتير</a>
+  <a routerLink="/reports" routerLinkActive="active" (click)="menuOpen=false"><span>▥</span> التقارير</a>
+  <div class="side-note"><span>🌱</span><b>معًا لموسم زراعي أفضل</b><small>نظام إدارة سنابل الخير</small></div>
+ </aside>
+ <main class="main"><header class="topbar"><button class="mobile-menu" (click)="menuOpen=!menuOpen">☰</button><div><b>سنابل الخير</b><span> / نظام إدارة المحل</span></div><div class="top-date">{{ today | date:'EEEE، d MMMM y' }}</div></header>
+ <section class="content"><router-outlet></router-outlet></section>
+ <footer>سنابل الخير © {{yearNow}} — نظام إدارة المحل</footer></main>
+</div>

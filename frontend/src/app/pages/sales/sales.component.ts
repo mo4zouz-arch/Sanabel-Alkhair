@@ -1,0 +1,3 @@
+import { Component, OnInit } from '@angular/core'; import { SaleService } from '../../services/sale.service';
+@Component({selector:'app-sales',templateUrl:'./sales.component.html'})
+export class SalesComponent implements OnInit { sales:any[]=[]; selected:any=null; error=''; loading=true; constructor(private service:SaleService){} ngOnInit():void{this.service.getAll().subscribe({next:d=>{this.sales=d;this.loading=false;},error:e=>{console.error(e);this.error='تعذر تحميل المبيعات. تأكد من تشغيل الباك إند.';this.loading=false;}});} details(s:any):void{this.service.getById(s.id).subscribe({next:d=>this.selected=d,error:e=>{console.error(e);this.error='تعذر تحميل تفاصيل العملية.';}});} }
