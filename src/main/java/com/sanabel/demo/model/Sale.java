@@ -33,8 +33,7 @@ public class Sale {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private Long customerId;
 
-    @OneToMany(mappedBy = "sale", cascade = CascadeType.ALL)
-    @JsonManagedReference
+    @OneToMany(mappedBy = "sale", cascade = CascadeType.ALL, fetch = FetchType.EAGER)    @JsonManagedReference
     private List<SaleItem> saleItems = new ArrayList<>();
 
 
